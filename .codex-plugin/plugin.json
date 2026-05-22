@@ -1,0 +1,6 @@
+{
+  "name": "write-tests",
+  "version": "1.0.2",
+  "description": "Test writing workflow",
+  "skills": "./skills/"
+}
