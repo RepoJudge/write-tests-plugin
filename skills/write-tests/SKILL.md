@@ -44,7 +44,7 @@ Use this skill to write readable, independent tests that verify behavior rather 
 
 - `test-architecture`: test directory structure, placement, markers, and review checklist.
 - `test-fixtures-infra`: pytest fixtures, factories, testcontainers, cleanup, and xdist isolation.
-- `test-ci-setup`: GitLab CI, Docker Compose test commands, task commands, coverage, and junit reports.
+- `test-ci-setup`: router for CI test setup; delegates to `test-ci-setup-gitlab` or `test-ci-setup-github` based on the repo's CI provider.
 
 ## Scripts
 

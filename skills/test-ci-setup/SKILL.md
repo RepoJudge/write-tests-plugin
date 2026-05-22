@@ -1,35 +1,27 @@
 ---
 name: test-ci-setup
-description: Use when configuring test commands, Docker Compose test infrastructure, GitLab CI services, coverage reports, junit reports, or task-based test workflows.
-compatibility: Works with GitLab CI, Taskfile, Docker Compose, pytest, pytest-cov
-allowed-tools: Bash Read Write
+description: Use when configuring CI test jobs, services, coverage and junit reports. Routes to the provider-specific skill (GitLab CI or GitHub Actions).
+compatibility: GitLab CI or GitHub Actions
+allowed-tools: Bash Read
 ---
 
-# Test CI Setup
+# Test CI Setup (router)
 
-Use this skill to make local and CI test execution consistent and report-friendly.
+This skill picks the right provider-specific skill. It does not contain CI examples.
 
-## Quick Start
+## How to choose
 
-1. Read [CI Reference](references/CI.md).
-2. Put repeatable test commands behind `task`.
-3. Use Docker Compose for local prestarted dependencies when that matches the project workflow.
-4. Use GitLab `services` for CI integration tests.
-5. Publish `coverage.xml` and `junit.xml` or project-specific equivalents.
+1. Look for provider signals in the repository:
+   - `.gitlab-ci.yml` at the repo root → use [`test-ci-setup-gitlab`](../test-ci-setup-gitlab/SKILL.md).
+   - `.github/workflows/*.yml` or `.github/workflows/*.yaml` → use [`test-ci-setup-github`](../test-ci-setup-github/SKILL.md).
+2. If both exist, ask the user which CI provider runs the test pipeline before continuing.
+3. If neither exists, ask the user which provider the project targets.
 
-## Decisions This Skill Owns
+Both provider skills share the same task command (`task backend:test/ci`),
+report paths (`reports/coverage.xml`, `reports/junit.xml`), and rules — only the
+pipeline file format differs.
 
-- Local `task` commands for unit and integration tests.
-- Docker Compose infrastructure startup tasks.
-- Test database initialization tasks.
-- GitLab CI `services` for PostgreSQL, Redis, MinIO, Vault, and similar dependencies.
-- Coverage and junit artifact paths.
-- Coverage thresholds and combined reports.
+## Related skills
 
-## Rules
-
-- CI integration tests should use GitLab services rather than starting testcontainers inside the job.
-- Keep service hostnames and ports in environment variables or fixtures.
-- Test bodies must not contain CI-specific branching.
-- CI jobs must preserve reports as artifacts.
-- Prefer one task command that works locally and in CI with different environment values.
+- `test-ci-setup-gitlab`: GitLab CI `services`, artifacts, coverage regex, `interruptible`.
+- `test-ci-setup-github`: GitHub Actions workflow, `services:` addressing, `concurrency.cancel-in-progress`, junit reporter actions.

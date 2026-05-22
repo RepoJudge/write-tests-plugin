@@ -17,7 +17,7 @@ Use this skill to make test structure predictable before writing or moving tests
 4. Use `scripts/validate_test_layout.py` when reviewing an existing layout.
 5. Keep local conventions when they are compatible with the team standard.
 6. If fixture or container implementation is needed, use `test-fixtures-infra`.
-7. If CI or task commands are needed, use `test-ci-setup`.
+7. If CI or task commands are needed, use `test-ci-setup` (routes to GitLab or GitHub).
 
 ## Decisions This Skill Owns
 

@@ -1,6 +1,6 @@
 # Test Patterns
 
-This reference is for writing test bodies. For directory structure and marker registration, use `test-architecture`. For fixtures, factories, containers, cleanup, or xdist isolation, use `test-fixtures-infra`. For CI, Docker Compose, and task commands, use `test-ci-setup`.
+This reference is for writing test bodies. For directory structure and marker registration, use `test-architecture`. For fixtures, factories, containers, cleanup, or xdist isolation, use `test-fixtures-infra`. For CI, Docker Compose, and task commands, use `test-ci-setup` (routes to GitLab or GitHub).
 
 ## Arrange -> Act -> Assert
 
